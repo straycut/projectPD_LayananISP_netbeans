@@ -17,6 +17,20 @@ public class register extends javax.swing.JFrame {
      */
     public register() {
         initComponents();
+        muatDesa();
+    }
+
+    private void muatDesa() {
+        try {
+            for (model.Desa desa : new dao.DesaDAO().findAll()) {
+                cbDesa.addItem(desa);
+            }
+        } catch (java.sql.SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Gagal memuat data desa: " + e.getMessage(),
+                    "Kesalahan database", javax.swing.JOptionPane.ERROR_MESSAGE);
+            btnMasuk.setEnabled(false);
+        }
     }
 
     /**
@@ -31,21 +45,24 @@ public class register extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         kirii = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        kirii1 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
         kanann = new javax.swing.JPanel();
         btnKembali = new javax.swing.JButton();
         btnMasuk = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
+        txtUsername = new javax.swing.JTextField();
+        txtPassword = new javax.swing.JPasswordField();
         jLabel6 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        txtTlp = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cbDesa = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        taAlamat = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Asysyifa.net - Register");
@@ -62,37 +79,79 @@ public class register extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Asysyifa.net");
 
+        kirii1.setBackground(new java.awt.Color(242, 80, 80));
+        kirii1.setMinimumSize(new java.awt.Dimension(400, 500));
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("Asysyifa.net");
+
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("jLabel2");
+        jLabel2.setText("Koneksi tanpa batas untuk semua aktivitas ");
+
+        jLabel9.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel9.setText("online Anda dan keluarga");
+
+        javax.swing.GroupLayout kirii1Layout = new javax.swing.GroupLayout(kirii1);
+        kirii1.setLayout(kirii1Layout);
+        kirii1Layout.setHorizontalGroup(
+            kirii1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(kirii1Layout.createSequentialGroup()
+                .addGroup(kirii1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(kirii1Layout.createSequentialGroup()
+                        .addGap(115, 115, 115)
+                        .addComponent(jLabel5))
+                    .addGroup(kirii1Layout.createSequentialGroup()
+                        .addGap(85, 85, 85)
+                        .addGroup(kirii1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addGroup(kirii1Layout.createSequentialGroup()
+                                .addGap(47, 47, 47)
+                                .addComponent(jLabel9)))))
+                .addContainerGap(89, Short.MAX_VALUE))
+        );
+        kirii1Layout.setVerticalGroup(
+            kirii1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(kirii1Layout.createSequentialGroup()
+                .addGap(181, 181, 181)
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel9)
+                .addContainerGap(243, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout kiriiLayout = new javax.swing.GroupLayout(kirii);
         kirii.setLayout(kiriiLayout);
         kiriiLayout.setHorizontalGroup(
             kiriiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(kiriiLayout.createSequentialGroup()
-                .addGroup(kiriiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(kiriiLayout.createSequentialGroup()
-                        .addGap(115, 115, 115)
-                        .addComponent(jLabel1))
-                    .addGroup(kiriiLayout.createSequentialGroup()
-                        .addGap(169, 169, 169)
-                        .addComponent(jLabel2)))
+                .addGap(115, 115, 115)
+                .addComponent(jLabel1)
                 .addContainerGap(130, Short.MAX_VALUE))
+            .addGroup(kiriiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(kiriiLayout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(kirii1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         kiriiLayout.setVerticalGroup(
             kiriiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(kiriiLayout.createSequentialGroup()
                 .addGap(181, 181, 181)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
-                .addContainerGap(265, Short.MAX_VALUE))
+                .addContainerGap(287, Short.MAX_VALUE))
+            .addGroup(kiriiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(kiriiLayout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(kirii1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
 
         jPanel1.add(kirii);
         kirii.setBounds(0, 0, 400, 500);
 
-        kanann.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         kanann.setPreferredSize(new java.awt.Dimension(400, 500));
 
         btnKembali.setBackground(new java.awt.Color(255, 255, 255));
@@ -103,6 +162,7 @@ public class register extends javax.swing.JFrame {
         btnMasuk.setBackground(new java.awt.Color(242, 80, 80));
         btnMasuk.setForeground(new java.awt.Color(255, 255, 255));
         btnMasuk.setText("Daftar");
+        btnMasuk.addActionListener(this::btnMasukActionPerformed);
 
         jLabel3.setBackground(new java.awt.Color(0, 0, 0));
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
@@ -114,21 +174,19 @@ public class register extends javax.swing.JFrame {
 
         jLabel6.setBackground(new java.awt.Color(0, 0, 0));
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel6.setText("No. Hp");
+        jLabel6.setText("No. Tlp");
 
         jLabel7.setBackground(new java.awt.Color(0, 0, 0));
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Lokasi");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         jLabel8.setBackground(new java.awt.Color(0, 0, 0));
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Alamat Lengkap");
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jScrollPane1.setViewportView(jTextArea1);
+        taAlamat.setColumns(20);
+        taAlamat.setRows(5);
+        jScrollPane1.setViewportView(taAlamat);
 
         javax.swing.GroupLayout kanannLayout = new javax.swing.GroupLayout(kanann);
         kanann.setLayout(kanannLayout);
@@ -138,20 +196,20 @@ public class register extends javax.swing.JFrame {
                 .addGap(90, 90, 90)
                 .addGroup(kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel8)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cbDesa, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel3)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, kanannLayout.createSequentialGroup()
                         .addComponent(btnMasuk, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnKembali, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel4)
-                    .addComponent(jTextField1)
-                    .addComponent(jTextField2)
+                    .addComponent(txtUsername)
+                    .addComponent(txtPassword)
                     .addComponent(jLabel6)
-                    .addComponent(jTextField3)
+                    .addComponent(txtTlp)
                     .addComponent(jLabel7)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(99, Short.MAX_VALUE))
+                .addContainerGap(101, Short.MAX_VALUE))
         );
         kanannLayout.setVerticalGroup(
             kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -159,19 +217,19 @@ public class register extends javax.swing.JFrame {
                 .addGap(45, 45, 45)
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtTlp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cbDesa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -180,7 +238,7 @@ public class register extends javax.swing.JFrame {
                 .addGroup(kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnMasuk)
                     .addComponent(btnKembali))
-                .addContainerGap(80, Short.MAX_VALUE))
+                .addContainerGap(82, Short.MAX_VALUE))
         );
 
         jPanel1.add(kanann);
@@ -204,6 +262,30 @@ public class register extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
+        model.Desa desa = (model.Desa) cbDesa.getSelectedItem();
+        if (desa == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pilih lokasi desa terlebih dahulu.",
+                    "Data belum lengkap", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            new service.AuthService().registerPelanggan(
+                    txtUsername.getText(), txtPassword.getPassword(),
+                    txtTlp.getText(), desa.getId(), taAlamat.getText());
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pendaftaran berhasil. Silakan login.");
+            login loginFrame = new login();
+            loginFrame.setVisible(true);
+            loginFrame.setLocationRelativeTo(null);
+            dispose();
+        } catch (service.AuthException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(),
+                    "Pendaftaran gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnMasukActionPerformed
+
     private void btnKembaliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKembaliActionPerformed
         // TODO add your handling code here:
         login LoginFrame = new login();
@@ -226,21 +308,24 @@ public class register extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnKembali;
     private javax.swing.JButton btnMasuk;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<model.Desa> cbDesa;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
     private javax.swing.JPanel kanann;
     private javax.swing.JPanel kirii;
+    private javax.swing.JPanel kirii1;
+    private javax.swing.JTextArea taAlamat;
+    private javax.swing.JPasswordField txtPassword;
+    private javax.swing.JTextField txtTlp;
+    private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
 }

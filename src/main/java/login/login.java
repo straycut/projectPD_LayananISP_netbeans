@@ -32,13 +32,15 @@ public class login extends javax.swing.JFrame {
         kirii = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
         kanann = new javax.swing.JPanel();
         btnDaftar = new javax.swing.JButton();
         btnMasuk = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
+        txtUsername = new javax.swing.JTextField();
+        txtPassword = new javax.swing.JPasswordField();
+        jLabel6 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Asysyifa.net - Login");
@@ -58,7 +60,10 @@ public class login extends javax.swing.JFrame {
         jLabel1.setText("Asysyifa.net");
 
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("jLabel2");
+        jLabel2.setText("Koneksi tanpa batas untuk semua aktivitas ");
+
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("online Anda dan keluarga");
 
         javax.swing.GroupLayout kiriiLayout = new javax.swing.GroupLayout(kirii);
         kirii.setLayout(kiriiLayout);
@@ -70,9 +75,12 @@ public class login extends javax.swing.JFrame {
                         .addGap(115, 115, 115)
                         .addComponent(jLabel1))
                     .addGroup(kiriiLayout.createSequentialGroup()
-                        .addGap(169, 169, 169)
-                        .addComponent(jLabel2)))
-                .addContainerGap(130, Short.MAX_VALUE))
+                        .addGap(79, 79, 79)
+                        .addComponent(jLabel2))
+                    .addGroup(kiriiLayout.createSequentialGroup()
+                        .addGap(126, 126, 126)
+                        .addComponent(jLabel5)))
+                .addContainerGap(95, Short.MAX_VALUE))
         );
         kiriiLayout.setVerticalGroup(
             kiriiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -81,7 +89,9 @@ public class login extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
-                .addContainerGap(265, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel5)
+                .addContainerGap(243, Short.MAX_VALUE))
         );
 
         jPanel1.add(kirii);
@@ -97,15 +107,18 @@ public class login extends javax.swing.JFrame {
 
         btnMasuk.setBackground(new java.awt.Color(242, 80, 80));
         btnMasuk.setForeground(new java.awt.Color(255, 255, 255));
-        btnMasuk.setText("Mausk");
+        btnMasuk.setText("Masuk");
+        btnMasuk.addActionListener(this::btnMasukActionPerformed);
 
         jLabel3.setBackground(new java.awt.Color(0, 0, 0));
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel3.setText("Usename");
+        jLabel3.setText("Username");
 
         jLabel4.setBackground(new java.awt.Color(0, 0, 0));
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Password");
+
+        jLabel6.setText("Pilh daftar jika belum ada akun");
 
         javax.swing.GroupLayout kanannLayout = new javax.swing.GroupLayout(kanann);
         kanann.setLayout(kanannLayout);
@@ -113,33 +126,37 @@ public class login extends javax.swing.JFrame {
             kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(kanannLayout.createSequentialGroup()
                 .addGap(88, 88, 88)
-                .addGroup(kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel3)
-                    .addGroup(kanannLayout.createSequentialGroup()
-                        .addComponent(btnMasuk)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnDaftar))
-                    .addComponent(jLabel4)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 209, Short.MAX_VALUE)
-                    .addComponent(jTextField2))
+                .addGroup(kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel6)
+                    .addGroup(kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jLabel3)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, kanannLayout.createSequentialGroup()
+                            .addComponent(btnMasuk, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGap(18, 18, 18)
+                            .addComponent(btnDaftar, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jLabel4)
+                        .addComponent(txtUsername, javax.swing.GroupLayout.DEFAULT_SIZE, 209, Short.MAX_VALUE)
+                        .addComponent(txtPassword)))
                 .addContainerGap(103, Short.MAX_VALUE))
         );
         kanannLayout.setVerticalGroup(
             kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, kanannLayout.createSequentialGroup()
-                .addGap(96, 96, 96)
+                .addGap(146, 146, 146)
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(62, 62, 62)
+                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 67, Short.MAX_VALUE)
+                .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(kanannLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnMasuk)
                     .addComponent(btnDaftar))
-                .addGap(152, 152, 152))
+                .addContainerGap(165, Short.MAX_VALUE))
         );
 
         jPanel1.add(kanann);
@@ -162,6 +179,26 @@ public class login extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
+        try {
+            model.User user = new service.AuthService().login(
+                    txtUsername.getText(), txtPassword.getPassword());
+            service.Session.setCurrent(user);
+            javax.swing.JFrame tujuan = switch (user.getRole()) {
+                case "ADMIN" -> new menu.Admin();
+                case "TEKNISI" -> new menu.teknisi();
+                case "PELANGGAN" -> new menu.pelanggan();
+                default -> throw new service.AuthException("Role akun tidak dikenali: " + user.getRole());
+            };
+            tujuan.setVisible(true);
+            tujuan.setLocationRelativeTo(null);
+            dispose();
+        } catch (service.AuthException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(),
+                    "Login gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnMasukActionPerformed
 
     private void btnDaftarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDaftarActionPerformed
         // TODO add your handling code here:
@@ -189,10 +226,12 @@ public class login extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
     private javax.swing.JPanel kanann;
     private javax.swing.JPanel kirii;
+    private javax.swing.JPasswordField txtPassword;
+    private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
 }
