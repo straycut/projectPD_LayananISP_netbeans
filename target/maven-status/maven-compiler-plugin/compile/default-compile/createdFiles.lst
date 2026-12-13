@@ -12,12 +12,15 @@ panelAdmin\paket.class
 panelPelanggan\pembayaran.class
 panelAdmin\profil.class
 login\login.class
+panelAdmin\dashboard$1.class
+database\koneksi.class
 main\main.class
 panelAdmin\pelanggan.class
 panelAdmin\pengajuan.class
 panelTeknisi\profil.class
 panelTeknisi\tiketDitugaskan.class
 panelAdmin\tiketGangguan.class
+panelAdmin\dashboard$2.class
 menu\pelanggan.class
 panelTeknisi\dashboard.class
 menu\Admin.class
